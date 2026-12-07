@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#171323"><title>评审教程 · 表情太鼓</title><link rel="icon" href="assets/wink.png"><link rel="stylesheet" href="style.css"></head>
+<body><main>
+<header><a class="brand" href="./" aria-label="Facebeat 首页"><i class="mark"><b></b><b></b><b></b><b></b></i>FACEBEAT</a><div class="headright"><span>评审教程</span><button id="sound" aria-pressed="true">声音 开</button></div></header>
+<div class="page-title"><div><span class="kicker">REVIEWER TUTORIAL / 1×</span><h1>评审教程<span>✳</span></h1></div><p><a style="color:#daff79" href="./">进入竖屏直播间 ↗</a></p></div>
+<div class="layout"><section class="machine" aria-label="游戏区域">
+<div id="stage"><video id="cam" playsinline muted autoplay></video>
+<div class="stage-meta"><span class="pill" id="source">● 待开镜</span><span class="stagecode">CAM / 01</span></div>
+<div id="cover"><div class="orbit"></div><img class="hero-face" alt="" src="assets/wink.png"><div class="poster"><span>FACE</span><strong>BEAT!</strong></div></div>
+<canvas id="bursts" aria-hidden="true"></canvas><div id="livecue" hidden></div><div class="stage-bottom"><span id="stagehint">脸部进入画面，跟着谱面做表情</span><button id="exit" hidden>退出本局</button></div></div>
+<div class="trackhead"><b>节拍轨道</b><span>96 BPM <i>/</i> 4/4</span></div>
+<div id="lane" aria-label="图标从右往左移动，到圆圈时做表情"><div id="target"></div><div id="notes"></div></div>
+<div class="lanefoot"><span><i></i> 左侧圆环为击打点</span><b id="progress">00 / 08</b></div>
+</section><aside>
+<section class="panel info"><div class="section-id">TRACK 01 <span>✦</span></div><h2>一分钟上手</h2><p id="instruction">① 开镜后正视镜头，放松表情完成校准。<br>② 在左侧圆环做出图标指定的表情，然后放松。<br>③ 打完 8 拍查看四格照，再进入直播间选曲。</p>
+<div class="stats"><div><small>得分</small><b id="score">0000</b></div><div><small>连击</small><b id="combo">0<span>×</span></b></div></div>
+<button class="primary" id="start">开始 1× 教学 <span>↗</span></button><button class="secondary" id="practice">先用按键试玩 →</button>
+<p id="status" role="status">摄像头画面与照片仅在本机处理。</p></section>
+<section class="panel legend"><div class="section-id">MOVE LIST <span>04</span></div><h3>本局表情</h3><div id="moves"></div></section>
+</aside></div>
+<section class="results" id="results" hidden><div class="resulthead"><div><span class="kicker">PHOTO FINISH</span><h2 id="albumTitle">本局四格</h2></div><button id="save">保存四格图 ↓</button></div><div id="album"></div><p id="summary"></p><a href="./" style="color:#daff79">进入直播间选曲 →</a></section>
+<footer><b>FACEBEAT</b><span>表情素材 · Microsoft Fluent Emoji</span></footer>
+</main><script type="module" src="app.js"></script></body></html>
