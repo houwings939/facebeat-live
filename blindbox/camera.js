@@ -14,7 +14,7 @@ export function trackCamera(video,onSample,onState){
       stream=s;s.getVideoTracks()[0].onended=()=>fail('摄像头已断开，可重试或免开镜试玩。');
       video.srcObject=s;await video.play();if(current!==token)return;
       onState('loading','正在加载本地识别模型…');
-      worker=new Worker(new URL('../tracker.js',import.meta.url));timeout=setTimeout(()=>fail('识别模型加载超时，可重试。'),30000);
+      worker=new Worker(new URL('../tracker.js',import.meta.url));timeout=setTimeout(()=>fail('识别模型加载超时，可重试。'),120000);
       worker.onmessage=({data})=>{
         if(current!==token)return;pending=false;
         if(data.error){fail('识别失败，请重试或免开镜试玩。');return;}

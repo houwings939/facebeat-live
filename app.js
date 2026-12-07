@@ -310,7 +310,7 @@ async function start(which){
     if(token!==generation){st.getTracks().forEach(t=>t.stop());return;}
     stream=st;video.srcObject=st;await video.play();if(token!==generation)return;
     stage.classList.add('camera');worker=new Worker('./tracker.js');
-    const timer=setTimeout(()=>{if(token===generation&&state==='loading')idle('模型加载超时，请重新开启摄像头。');},30000);
+    const timer=setTimeout(()=>{if(token===generation&&state==='loading')idle('模型加载超时，请重新开启摄像头。');},120000);
     worker.onerror=e=>{clearTimeout(timer);if(token===generation)idle('识别线程启动失败：'+e.message);};
     worker.onmessage=({data})=>{
       if(token!==generation)return;busy=false;
