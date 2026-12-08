@@ -23,7 +23,7 @@ h1{font-size:4.5cqw;line-height:1.2;margin:0}.round em,.score em{font-family:Imp
 .lane:before{content:"";position:absolute;inset:50% 0 auto;border-top:1px dashed #b599b5}.ring,.note{position:absolute;top:50%;transform:translate(-50%,-50%)}.ring{left:15%;width:10cqw;height:10cqw;border:2px solid var(--lime);border-radius:50%;box-shadow:0 0 2cqw #d9ff7836}.note{width:8.3cqw;height:8.3cqw}.now{left:15%}.next{left:44.7%}.later{left:74.4%}
 .caption b{font-size:2.9cqw}.chat{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:1.3cqw;padding:2cqw 4cqw;background:linear-gradient(115deg,#352332,#252431)}.chat p{margin:0;padding:.9cqw 2cqw;border-radius:2cqw;background:#1a1524ad;font-size:3cqw}.chat b{color:var(--red);margin-right:1cqw}.chat p+p b{color:var(--blue)}
 footer{padding:2.4cqw 4cqw 3cqw;background:#1b1721}.likes{color:var(--red);font-size:3.4cqw}.likes b{color:#dbd0e0;font-size:2.8cqw}footer a{background:var(--lime);color:#211828;font-size:3cqw;font-weight:800;border-radius:5cqw;padding:1.5cqw 3cqw}footer a span{margin-left:1.5cqw}
-@media(max-width:500px){.room{border-radius:0}}
+@media(max-width:500px){.room{width:100vw;height:100svh;aspect-ratio:auto;border-radius:0}}
 .chart{padding:0}
 .tracks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 .track{padding:1.8cqw 2.5cqw 2.2cqw;border-top:2px solid var(--side)}
