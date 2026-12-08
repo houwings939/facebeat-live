@@ -44,9 +44,8 @@ export function createTheater(canvas){
       }
     }else if(demo&&s.phase==='opening'){
       if(s.action==='peek'){scale+=.18*s.progress;pitch-=.12*s.progress;}
-      if(s.action==='pull')scale-=.19*Math.max(0,2*s.progress-1);
     }
-    if(demo)actor.demonstrate(s.action,s.step,s.phase==='opening'?Math.min(1,s.progress*3):0);
+    if(demo)actor.demonstrate(s.action,s.phase==='opening'?Math.min(1,s.progress*3):0);
     const fresh=tracking&&(!lastTrack||lastMode!==demo),alpha=fresh?1:1-Math.exp(-dt*26);lastTrack=tracking;lastMode=demo;
     head.position.lerp(desiredHead.set(x,y,0),alpha);head.scale.setScalar(mix(head.scale.x,scale,alpha));
     head.rotation.order='YXZ';head.rotation.set(mix(head.rotation.x,pitch,alpha),mix(head.rotation.y,yaw,alpha),mix(head.rotation.z,roll,alpha),'YXZ');

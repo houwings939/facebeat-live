@@ -15,7 +15,7 @@ export function playSound(event){
     gain.gain.setValueAtTime(.001,t);gain.gain.exponentialRampToValueAtTime(.16,t+.02);gain.gain.exponentialRampToValueAtTime(.001,t+duration);
     puff.connect(filter).connect(gain).connect(audio.destination);puff.start();
   }
-  const notes=event==='grip'?[[0,784,.12],[.11,1046,.18]]:event==='open'?[[0,440,.13],[.095,554,.14],[.19,659,.25]]:
+  const notes=event==='open'?[[0,440,.13],[.095,554,.14],[.19,659,.25]]:
     event==='twirl'?[[0,659,.18],[.19,831,.14],[.33,988,.15],[.45,1319,.20]]:event==='poof'?[[.10,190,.15],[.24,137,.13]]:[[0,170,.13]];
   for(const [offset,hz,duration] of notes){
     const t=audio.currentTime+offset,o=audio.createOscillator(),amp=audio.createGain();

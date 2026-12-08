@@ -218,20 +218,19 @@ export function present(){
 }
 export function standIn(){
   const g=new T.Group();oval(g,0,0,0,.48,.52,.37,0xffd78e);
-  const eyes=[],brows=[];
+  const eyes=[];
   for(const side of [-1,1]){
     eyes.push(oval(g,side*.205,.085,.329,.047,.069,.029,0x392f41));
-    brows.push(oval(g,side*.205,.195,.304,.060,.014,.018,0x765054));
+    oval(g,side*.205,.195,.304,.060,.014,.018,0x765054);
     oval(g,side*.32,-.09,.27,.07,.034,.014,0xffa87f);
   }
   const smile=curve(g,[[-.115,-.08,.36],[0,-.135,.37],[.115,-.08,.36]],.016,0x684748);
   for(let i=0;i<4;i++){const x=(i-1.5)*.121;const o=oval(g,x,.44,.08,.145,.105,.16,0x644256);o.rotation.z=x;}
   const lips=oval(g,0,-.105,.38,.049,.042,.035,0xbb6a66);lips.visible=false;
-  g.demonstrate=(action,step,amount)=>{
-    const close=action==='wish'&&!step?amount:0;
+  g.demonstrate=(action,amount)=>{
+    const close=action==='wish'?amount:0;
     eyes.forEach(e=>e.scale.y=.069*(1-.92*close));
-    brows.forEach(b=>b.position.y=.195+(action==='peek'&&step?.085*amount:0));
-    lips.visible=amount>.18&&(action==='pull'||(action==='wish'&&step));
+    lips.visible=amount>.18&&action==='pull';
     smile.visible=!lips.visible;
   };
   return g;

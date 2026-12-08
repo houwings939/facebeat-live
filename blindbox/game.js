@@ -10,11 +10,11 @@ const formNames={pig:'猪猪',dragon:'奶龙'};
 const formBag=[];
 const thumb={crown:'crown',poop:'poop',wand:'wand'};
 const names=['麦芽糖','半颗栗子','阿九','小竹'];
-const s={phase:'idle',phaseTime:0,wear:null,form:null,showHead:false,action:'wish',step:0,gift:null,progress:0,camera:false,pose:null,sample:null,trackTime:0,visualTime:0,vw:640,vh:480,landed:0,flash:0,dropping:false,twirl:false,transformed:false};
+const s={phase:'idle',phaseTime:0,wear:null,form:null,showHead:false,action:'wish',gift:null,progress:0,camera:false,pose:null,sample:null,trackTime:0,visualTime:0,vw:640,vh:480,landed:0,flash:0,dropping:false,twirl:false,transformed:false};
 let theater;
 try{theater=createTheater($('art'));}catch(e){$('notice').textContent='3D 画布未能启动。请开启浏览器图形加速，或换用支持 WebGL 的浏览器。';$('primary').disabled=true;$('alt').disabled=true;$('pack').disabled=true;$('camera').disabled=true;throw e;}
 let consumedHold=false;
-let cameraState='off',baseline=null,calibration=[],calibrationStart=0,autoOpen=false,held=false,charge=0,slip=0,originWidth=0,gripWidth=0;
+let cameraState='off',baseline=null,calibration=[],calibrationStart=0,autoOpen=false,held=false,charge=0,slip=0,originWidth=0;
 let lastDraw=0,frameReq=0,giftBag=[],actionBag=[],sender=0,likes=286,pair=[],before=null,liveValue=0,preview=false;
 const limit=n=>Math.max(0,Math.min(1,n));
 function take(bag,values){
@@ -48,8 +48,8 @@ function update(){
     b.textContent=loading?'正在准备镜头…':s.camera?'开始拆盒 ↗':'开镜拆盒 ↗';b.disabled=loading;
     alt.textContent=s.camera?'暂时收起':'免开镜试玩';
   }else if(s.phase==='opening'){
-    const part=rituals[s.action][s.step];
-    tag='UNSEAL';title=(s.step+1)+' / 2　'+part.title+' · '+part.seconds.toFixed(1)+' 秒';
+    const part=rituals[s.action];
+    tag='UNSEAL';title=part.title+' · '+part.seconds.toFixed(1)+' 秒';
     hint=part.hint+(s.camera?'':'（按住代演）');
     b.textContent=s.camera?'等待动作…':'按住模拟动作';b.disabled=s.camera;b.classList.toggle('hold',!s.camera);alt.textContent='取消';
   }else{
@@ -64,7 +64,7 @@ function sendGift(choice){
   notice();before=null;chat(names[(sender-1)%4],'藏好了一份礼物 🎁');phase('queued');
 }
 function begin(){
-  autoOpen=false;s.showHead=true;s.progress=0;s.step=0;charge=0;slip=0;liveValue=0;originWidth=s.pose?.width3||baseline?.width||1;gripWidth=originWidth;
+  autoOpen=false;s.showHead=true;s.progress=0;charge=0;slip=0;liveValue=0;originWidth=s.pose?.width3||baseline?.width||1;
   notice();phase('opening');$('meter').querySelector('i').style.width='0';
 }
 function cameraOff(message=''){
@@ -85,7 +85,7 @@ function onSample({scores,pose,t}){
     return;
   }
   if(!baseline||s.phase!=='opening')return;
-  liveValue=strength(s.action,s.step,v,baseline,originWidth,gripWidth);
+  liveValue=strength(s.action,v,baseline,originWidth);
 }
 const tracker=trackCamera(video,onSample,(state,txt)=>{
   if(state==='error'){cameraOff(txt);return;}
@@ -137,20 +137,14 @@ function tick(now){
   const age=now-s.phaseTime,lost=s.camera&&now-s.trackTime>420;
   if(cameraState==='calibrating'&&now-calibrationStart>18000){cameraOff('未能校准。请正对镜头重试，或免开镜试玩。');}
   if(s.phase==='opening'){
-    const part=rituals[s.action][s.step];
+    const part=rituals[s.action];
     const performing=s.camera?(!lost&&liveValue>=.85):held;
     if(performing){charge+=dt;slip=0;}
     else if((slip+=dt)>.18){charge=Math.max(0,charge-dt*.65);}
-    s.progress=(s.step+limit(charge/part.seconds))/2;
+    s.progress=limit(charge/part.seconds);
     $('meter').firstElementChild.style.width=Math.round(s.progress*100)+'%';
     if(s.camera)notice(lost?'暂时看不到脸，回到画面就能继续。':'');
-    if(charge>=part.seconds){
-      if(s.step===1)reveal();
-      else{
-        s.step=1;charge=0;slip=0;liveValue=0;gripWidth=s.pose?.width3||originWidth;
-        playSound('grip');update();
-      }
-    }
+    if(charge>=part.seconds)reveal();
   }else if(['reveal','settle'].includes(s.phase)&&lost){
     s.phaseTime+=elapsed;notice('请回到画面中央，礼物会接着揭晓。');
   }else if(s.phase==='reveal'){
