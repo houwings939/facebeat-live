@@ -39,7 +39,7 @@ function update(){
   let title,hint,tag;
   if(['idle','worn'].includes(s.phase)){
     tag='GIFT STUDIO / LIVE';title=s.phase==='idle'?'有人给你藏了份礼物':s.form?'来，看看你的新模样':s.wear=== 'poop'?'陛下，今天的王冠有点软':s.wear==='crown'?'今天由你加冕':'再拆一盒？';
-    hint=s.wear?'头饰会一直跟着你。可以摘下，也可以让下一件礼物替换。':'收一个随机盲盒，或切到送礼人视角亲自装盒。';
+    hint=s.wear?'头饰会跟着你 10 秒，然后自动消失。可以提前摘下，也可以让下一件礼物替换。':'收一个随机盲盒，或切到送礼人视角亲自装盒。';
     if(s.form)hint=(s.form==='dragon'?'微笑或眨眨眼':'张嘴或眨眨眼')+'，变身 10 秒后自动结束。';
     b.textContent='收个随机盲盒 ↗';alt.textContent='亲自装盒';
   }else if(s.phase==='queued'){
@@ -107,25 +107,31 @@ function snap(){
 function reveal(){
   playSound('open');before=snap();s.progress=0;s.flash=performance.now();s.dropping=false;notice();phase('reveal');
 }
-const formDuration=10_000;
-let formUntil=0,formTimer;
-function setForm(form){
-  clearTimeout(formTimer);
-  s.form=form;
-  formUntil=form?performance.now()+formDuration:0;
-  if(form)formTimer=setTimeout(()=>expireForm(performance.now()),formDuration);
+const effectDuration=10_000;
+// 头套和头饰都只停留 10 秒：各自从出现起计时，到点自动消失。
+function timedEffect(key){
+  let until=0,timer;
+  const set=value=>{
+    clearTimeout(timer);
+    s[key]=value;
+    until=value?performance.now()+effectDuration:0;
+    if(value)timer=setTimeout(()=>expire(performance.now()),effectDuration);
+  };
+  const expire=now=>{
+    if(!s[key]||now<until)return;
+    set(null);
+    update();
+  };
+  return {set,expire};
 }
-function expireForm(now){
-  if(!s.form||now<formUntil)return;
-  setForm(null);
-  update();
-}
+const formEffect=timedEffect('form'),wearEffect=timedEffect('wear');
+const setForm=formEffect.set,setWear=wearEffect.set;
 function transform(){
   playSound('poof');s.transformed=true;setForm(take(formBag,Object.keys(formNames)));s.flash=performance.now();update();
 }
 function tick(now){
   frameReq=requestAnimationFrame(tick);
-  expireForm(now);
+  formEffect.expire(now);wearEffect.expire(now);
   if(now-lastDraw<1000/32)return;
   const elapsed=now-lastDraw,dt=Math.min(.08,elapsed/1000);lastDraw=now;tracker.sample(now);
   const age=now-s.phaseTime,lost=s.camera&&now-s.trackTime>420;
@@ -155,8 +161,8 @@ function tick(now){
       if(age>=cues.clear*1000){if(s.form)chat('阿九',s.form==='dragon'?'这双圆眼睛！是奶龙！':'说好的仙女呢？怎么是猪猪！');phase('settle');}
     }
     if(s.gift!=='wand'){
-      if(age>=cues.lift*1000&&!s.dropping){s.dropping=true;setForm(null);s.wear=s.gift;update();}
-      if(age>=cues.land*1000){playSound('land');s.landed=now;s.dropping=false;chat('小竹',s.gift==='poop'?'等等，怎么王冠底下还有一坨！':'陛下，请点个头！');phase('settle');}
+      if(age>=cues.lift*1000&&!s.dropping){s.dropping=true;setForm(null);setWear(s.gift);update();}
+      if(age>=cues.land*1000){playSound('land');s.landed=now;s.dropping=false;setWear(s.gift);chat('小竹',s.gift==='poop'?'等等，怎么王冠底下还有一坨！':'陛下，请点个头！');phase('settle');}
     }
   }else if(s.phase==='settle'&&age>=1250&&!lost){
     notice();
@@ -186,7 +192,7 @@ $('alt').onclick=()=>{
   else {autoOpen=false;s.progress=0;notice();phase(s.wear||s.form?'worn':'idle');}
 };
 $('camera').onclick=()=>{if(cameraState!=='off')cameraOff('镜头已关闭。');else tracker.open();};
-$('remove').onclick=()=>{if(s.form)setForm(null);else s.wear=null;s.landed=0;update();};
+$('remove').onclick=()=>{if(s.form)setForm(null);else setWear(null);s.landed=0;update();};
 $('pack').onclick=openDrawer;$('closePack').onclick=()=>$('drawer').close();
 for(const k of Object.keys(gifts)){
   const b=document.createElement('button');b.innerHTML='<img alt="" src="blindbox/'+thumb[k]+'.png">'+gifts[k];b.onclick=()=>{$('drawer').close();sendGift(k);};$('gifts').append(b);
