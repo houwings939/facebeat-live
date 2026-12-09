@@ -1,7 +1,7 @@
 // Holds are measured in seconds of recognised input, independent of display frame rate.
 // One held action per box: about 2.5 s builds suspense without stalling the stream.
 export const rituals={
-  wish:{title:'闭眼许个愿',hint:'闭上双眼默默许愿，听到开盒声再睁眼。',seconds:2.5},
+  wish:{title:'闭眼许个愿',hint:'闭上双眼默默许愿，听到礼物揭晓的提示音再睁眼。',seconds:2.5},
   peek:{title:'凑近盒缝，偷偷看一眼',hint:'脸往镜头靠近一点，保持到盒盖被顶开。',seconds:2.5},
   pull:{title:'噘嘴叼住蝴蝶结',hint:'把嘴唇噘起来对准丝带，保持到蝴蝶结松开。',seconds:2.5}
 };

@@ -54,7 +54,7 @@ function update(){
     b.textContent=s.camera?'等待动作…':'按住模拟动作';b.disabled=s.camera;b.classList.toggle('hold',!s.camera);alt.textContent='取消';
   }else{
     tag='THE REVEAL';title=s.phase==='settle'?(s.form?'噗！变成'+formNames[s.form]+'了！':gifts[s.gift]):'盒子打开了…';
-    hint=s.phase==='settle'?'看镜头，留一张开盒后的反应照。':'礼物正在揭晓';b.hidden=true;alt.hidden=true;
+    hint=s.phase==='settle'?'看镜头，留一张礼物揭晓后的反应照。':'礼物正在揭晓';b.hidden=true;alt.hidden=true;
   }
   $('tag').textContent=tag;$('title').textContent=title;$('hint').textContent=hint;
 }
@@ -191,13 +191,13 @@ $('pack').onclick=openDrawer;$('closePack').onclick=()=>$('drawer').close();
 for(const k of Object.keys(gifts)){
   const b=document.createElement('button');b.innerHTML='<img alt="" src="blindbox/'+thumb[k]+'.png">'+gifts[k];b.onclick=()=>{$('drawer').close();sendGift(k);};$('gifts').append(b);
 }
-$('albumBtn').onclick=()=>{if(pair.length!==2)return;$('photos').replaceChildren();pair.forEach((url,i)=>{const tile=document.createElement('div'),img=new Image(),cap=document.createElement('b');img.src=url;cap.textContent=i?'开盒后':'开盒前';tile.append(img,cap);$('photos').append(tile);});$('gallery').showModal();};
+$('albumBtn').onclick=()=>{if(pair.length!==2)return;$('photos').replaceChildren();pair.forEach((url,i)=>{const tile=document.createElement('div'),img=new Image(),cap=document.createElement('b');img.src=url;cap.textContent=i?'揭晓后':'揭晓前';tile.append(img,cap);$('photos').append(tile);});$('gallery').showModal();};
 $('closeAlbum').onclick=()=>$('gallery').close();
 $('save').onclick=async()=>{
   const cv=document.createElement('canvas');cv.width=654;cv.height=505;const c=cv.getContext('2d');c.fillStyle='#f8edd7';c.fillRect(0,0,654,505);
-  c.fillStyle='#244737';c.font='bold 24px sans-serif';c.fillText('开盒有戏  /  REACTION STRIP',18,37);
-  await Promise.all(pair.map(async(url,i)=>{const im=new Image();im.src=url;await im.decode();const x=18+318*i;c.drawImage(im,x,55,300,396);c.fillText(i?'开盒后':'开盒前',x,485);}));
-  cv.toBlob(blob=>{if(!blob)return;const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='开盒有戏-反应照.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);});
+  c.fillStyle='#244737';c.font='bold 24px sans-serif';c.fillText('礼物盲盒  /  REACTION STRIP',18,37);
+  await Promise.all(pair.map(async(url,i)=>{const im=new Image();im.src=url;await im.decode();const x=18+318*i;c.drawImage(im,x,55,300,396);c.fillText(i?'揭晓后':'揭晓前',x,485);}));
+  cv.toBlob(blob=>{if(!blob)return;const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='礼物盲盒-反应照.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);});
 };
 $('follow').onclick=()=>{const v=$('follow').getAttribute('aria-pressed')!=='true';$('follow').setAttribute('aria-pressed',v);$('follow').textContent=v?'已关注':'＋关注';};
 $('audience').onclick=()=>$('people').showModal();$('closePeople').onclick=()=>$('people').close();
